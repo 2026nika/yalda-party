@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جشن بزرگ یلدا | نیکا دادخواه</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;text-align:center;color:white;
+font-family:Tahoma,sans-serif;
+background:linear-gradient(135deg,#170b35,#711342,#b52b40);
+}
+header{padding:35px 12px}
+h1{color:#ffdc75;font-size:30px}
+h2{color:#ffd778}
+p{line-height:2}
+.card{
+width:92%;max-width:540px;margin:18px auto;
+padding:22px;border-radius:22px;
+background:#ffffff17;border:1px solid #ffffff40;
+box-shadow:0 8px 25px #0005;
+}
+button{
+background:linear-gradient(90deg,#ffcf50,#ff685c);
+border:0;border-radius:12px;padding:13px 18px;
+margin:6px;color:#35102c;font-size:15px;
+font-weight:bold;cursor:pointer;
+}
+input,textarea{
+width:90%;max-width:400px;padding:13px;
+border-radius:10px;border:0;margin:8px;
+font-size:15px;text-align:center;
+}
+.result{color:#ffe28c;font-weight:bold}
+.emoji{font-size:45px}
+footer{padding:30px;color:#ffd9a0}
+</style>
+</head>
+<body>
+
+<header>
+<div class="emoji">🍉🍎🍇✨</div>
+<h1>جشن بزرگ شب یلدا</h1>
+<h2>به میزبانی نیکا دادخواه</h2>
+<p>به طولانی‌ترین شب سال خوش آمدید!</p>
+</header>
+
+<div class="card">
+<h2>🎁 ورود به جشن</h2>
+<input id="name" placeholder="نام خود را وارد کنید">
+<br><button onclick="welcome()">شروع جشن</button>
+<p id="welcome" class="result"></p>
+</div>
+
+<div class="card">
+<h2>🎵 موسیقی اختصاصی یلدا</h2>
+<p>برای شنیدن ملودی یلدایی دکمه پخش را بزن!</p>
+<button onclick="startMusic()">▶️ پخش موسیقی</button>
+<button onclick="stopMusic()">⏹ توقف</button>
+<p id="musicStatus" class="result"></p>
+</div>
+
+<div class="card">
+<h2>📜 فال یلدایی</h2>
+<p>یک پیام الهام‌بخش برای امشب دریافت کن.</p>
+<button onclick="fortune()">گرفتن فال</button>
+<p id="fal" class="result"></p>
+</div>
+
+<div class="card">
+<h2>🧠 مسابقه اطلاعات یلدا</h2>
+<p id="question"></p>
+<div id="answers"></div>
+<p id="quizResult" class="result"></p>
+<p>امتیاز: <span id="score">0</span></p>
+<button onclick="nextQuestion()">سؤال بعدی</button>
+</div>
+
+<div class="card">
+<h2>🔢 چالش ریاضی هفتم</h2>
+<p id="mathQuestion"></p>
+<input id="mathAnswer" type="number" placeholder="پاسخ">
+<br><button onclick="checkMath()">بررسی پاسخ</button>
+<p id="mathResult" class="result"></p>
+</div>
+
+<div class="card">
+<h2>🤖 دستیار هوشمند یلدا</h2>
+<p>از دستیار یلدا سؤال بپرس!</p>
+<input id="chatInput" placeholder="مثلاً شب یلدا چیست؟">
+<br><button onclick="chat()">ارسال پیام</button>
+<p id="chatResult" class="result"></p>
+<p>برای گفت‌وگوی واقعی با ChatGPT:</p>
+<button onclick="window.open('https://chatgpt.com','_blank')">
+ورود به ChatGPT
+</button>
+</div>
+
+<div class="card">
+<h2>🎉 پیام تبریک دوستان</h2>
+<input id="friend" placeholder="نام دوستت">
+<br><button onclick="makeMessage()">ساخت پیام تبریک</button>
+<p id="message" class="result"></p>
+<button onclick="shareMessage()">اشتراک‌گذاری پیام</button>
+</div>
+
+<div class="card">
+<h2>🌟 آرزوی یلدایی</h2>
+<p>امیدوارم همیشه موفق، شاد و سربلند باشید.</p>
+<div class="emoji">🍉❤️🍇</div>
+</div>
+
+<footer>
+پروژه خلاقانه شب یلدا
+<br>طراحی و اجرا: نیکا دادخواه
+<br>سال ۱۴۰۵
+</footer>
+
+<script>
+function welcome(){
+let n=document.getElementById("name").value.trim();
+document.getElementById("welcome").innerText=
+n?"خوش آمدی "+n+" عزیز! جشن شروع شد! 🎉":"اسمت را وارد کن!";
+}
+
+let fortunes=[
+"امیدوار باش؛ روزهای روشن در راه هستند. 🌟",
+"با تلاش و پشتکار به آرزوهایت می‌رسی. 🏆",
+"مهربانی، زیباترین هدیه زندگی است. ❤️",
+"هر روز فرصتی تازه برای پیشرفت است. 🍀",
+"به توانایی‌های خودت اعتماد کن!"
+];
+function fortune(){
+document.getElementById("fal").innerText=
+fortunes[Math.floor(Math.random()*fortunes.length)];
+}
+
+let questions=[
+{q:"شب یلدا در کدام فصل است؟",a:["بهار","زمستان","تابستان"],c:1},
+{q:"کدام میوه نماد معروف یلداست؟",a:["هندوانه","موز","سیب"],c:0},
+{q:"کدام شاعر با فال یلدا شناخته می‌شود؟",a:["حافظ","فردوسی","رودکی"],c:0},
+{q:"یلدا در کدام ماه ایرانی است؟",a:["فروردین","آذر","اسفند"],c:1},
+{q:"شب یلدا چه ویژگی‌ای دارد؟",a:["کوتاه‌ترین شب","طولانی‌ترین شب","برابر با همه شب‌ها"],c:1}
+];
+let qi=0,score=0,answered=false;
+
+function showQuestion(){
+let q=questions[qi];
+document.getElementById("question").innerText=q.q;
+document.getElementById("quizResult").innerText="";
+let a=document.getElementById("answers");
+a.innerHTML="";
+q.a.forEach((v,i)=>{
+let b=document.createElement("button");
+b.innerText=v;
+b.onclick=()=>answer(i);
+a.appendChild(b);
+});
+answered=false;
+}
+function answer(i){
+if(answered)return;
+answered=true;
+if(i===questions[qi].c){
+score++;
+document.getElementById("quizResult").innerText="آفرین! پاسخ درست بود! 🌟";
+}else{
+document.getElementById("quizResult").innerText=
+"پاسخ درست: "+questions[qi].a[questions[qi].c];
+}
+document.getElementById("score").innerText=score;
+}
+function nextQuestion(){
+if(qi===questions.length-1){
+document.getElementById("quizResult").innerText=
+"مسابقه تمام شد! امتیاز: "+score+" از ۵ 🏆";
+qi=0;score=0;
+document.getElementById("score").innerText=0;
+}else{qi++;}
+showQuestion();
+}
+
+let math=[
+{q:"۸ + (−۳) = ؟",a:5},
+{q:"(−۴) × ۳ = ؟",a:-12},
+{q:"۲۵ ÷ ۵ = ؟",a:5},
+{q:"اگر x=4 باشد، 3x+2 چند است؟",a:14},
+{q:"۱۲ − ۱۹ = ؟",a:-7}
+];
+let mi=0;
+function showMath(){
+document.getElementById("mathQuestion").innerText=math[mi].q;
+}
+function checkMath(){
+let v=document.getElementById("mathAnswer").value;
+if(v==="")return;
+document.getElementById("mathResult").innerText=
+Number(v)===math[mi].a?"آفرین! درست است! 🏆":
+"پاسخ درست: "+math[mi].a;
+mi=(mi+1)%math.length;
+document.getElementById("mathAnswer").value="";
+showMath();
+}
+
+function chat(){
+let t=document.getElementById("chatInput").value.trim();
+let r=document.getElementById("chatResult");
+if(!t){r.innerText="سؤالت را بنویس!";return;}
+let s=t.toLowerCase();
+if(s.includes("یلدا"))r.innerText=
+"شب یلدا جشن باستانی ایرانیان و طولانی‌ترین شب سال است! 🍉";
+else if(s.includes("حافظ"))r.innerText=
+"حافظ از بزرگ‌ترین شاعران ایران است و فال او در شب یلدا محبوب است. 📜";
+else if(s.includes("هندوانه"))r.innerText=
+"هندوانه یکی از خوراکی‌های محبوب سفره یلداست! 🍉";
+else if(s.includes("سلام"))r.innerText=
+"سلام! به جشن یلدایی نیکا خوش آمدی! ❤️";
+else r.innerText=
+"سؤال جالبی پرسیدی! من دستیار ساده یلدایی هستم. برای پاسخ‌های هوشمندتر وارد ChatGPT شو!";
+}
+
+function makeMessage(){
+let n=document.getElementById("friend").value.trim();
+document.getElementById("message").innerText=n?
+"دوست عزیزم "+n+"، شب یلدایت مبارک! 🍉 امیدوارم همیشه شاد و موفق باشی! ❤️":
+"نام دوستت را وارد کن!";
+}
+async function shareMessage(){
+let m=document.getElementById("message").innerText;
+if(!m)return;
+if(navigator.share){
+try{await navigator.share({title:"تبریک یلدا",text:m});}catch(e){}
+}else{
+try{
+await navigator.clipboard.writeText(m);
+alert("پیام کپی شد!");
+}catch(e){alert(m);}
+}
+}
+
+let ctx=null,timer=null,index=0,playing=false;
+let notes=[523,587,659,784,659,587,523,440,
+523,659,784,880,784,659,587,523];
+
+function startMusic(){
+if(playing)return;
+let AC=window.AudioContext||window.webkitAudioContext;
+if(!AC){alert("مرورگر شما از موسیقی پشتیبانی نمی‌کند.");return;}
+ctx=new AC();
+ctx.resume();
+playing=true;
+document.getElementById("musicStatus").innerText="موسیقی در حال پخش است 🎵";
+function play(){
+if(!playing)return;
+let o=ctx.createOscillator();
+let g=ctx.createGain();
+o.type="sine";
+o.frequency.value=notes[index%notes.length];
+g.gain.setValueAtTime(.07,ctx.currentTime);
+g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.3);
+o.connect(g);g.connect(ctx.destination);
+o.start();o.stop(ctx.currentTime+.3);
+index++;
+timer=setTimeout(play,350);
+}
+play();
+}
+function stopMusic(){
+playing=false;
+clearTimeout(timer);
+if(ctx){ctx.close();ctx=null;}
+document.getElementById("musicStatus").innerText="موسیقی متوقف شد.";
+}
+
+showQuestion();
+showMath();
+</script>
+</body>
+</html>
